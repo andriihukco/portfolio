@@ -3,13 +3,13 @@
 import React, { useEffect, useRef } from "react";
 
 interface MagneticProps {
-  children: React.ReactElement;
+  children: React.ReactElement<{ ref?: React.Ref<HTMLElement>; style?: React.CSSProperties }>;
   range?: number; // How far the effect reaches
   strength?: number; // How strongly it pulls (0 to 1)
 }
 
 export default function Magnetic({ children, range = 50, strength = 0.35 }: MagneticProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
