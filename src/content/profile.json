@@ -25,9 +25,9 @@
     "cvStatus": "Verified Local PDF (Ready)",
     "cvPath": "/Andrii-Huk_CV.pdf",
     "socials": [
-      { "name": "GitHub", "url": "https://github.com", "handle": "andriihuk" },
-      { "name": "LinkedIn", "url": "https://linkedin.com", "handle": "andrii-huk" },
-      { "name": "Figma", "url": "https://figma.com", "handle": "@andrii" }
+      { "name": "GitHub", "url": "https://github.com/andriihukco", "handle": "andriihukco" },
+      { "name": "LinkedIn", "url": "https://www.linkedin.com/in/andrii-huk", "handle": "andrii-huk" },
+      { "name": "Figma", "url": "https://www.figma.com/@andrii", "handle": "@andrii" }
     ]
   },
   "sections": {

@@ -10,7 +10,7 @@ export default function BentoContactFooter({ profile }: { profile: Profile }) {
   const [time, setTime] = useState("");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
   useEffect(() => {
     const tick = () =>
@@ -46,14 +46,38 @@ export default function BentoContactFooter({ profile }: { profile: Profile }) {
     return Object.keys(next).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
     setStatus("sending");
-    setTimeout(() => {
+
+    try {
+      const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+
+      if (FORMSPREE_ID) {
+        const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            name: form.name,
+            email: form.email,
+            message: form.message,
+            _subject: `Portfolio contact from ${form.name}`,
+          }),
+        });
+        if (!res.ok) throw new Error("Network error");
+      } else {
+        // Fallback: mailto
+        const subject = encodeURIComponent(`Portfolio enquiry from ${form.name}`);
+        const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
+        window.open(`mailto:${profile.contact.email}?subject=${subject}&body=${body}`);
+      }
+
       setStatus("success");
       setForm({ name: "", email: "", message: "" });
-    }, 1800);
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -78,6 +102,25 @@ export default function BentoContactFooter({ profile }: { profile: Profile }) {
             </div>
           ) : (
             <form className="contactForm" onSubmit={handleSubmit} noValidate aria-label="Contact form">
+              {status === "error" && (
+                <div
+                  role="alert"
+                  style={{
+                    padding: "12px 16px",
+                    borderRadius: "var(--radius-sm)",
+                    background: "rgba(255, 59, 48, 0.06)",
+                    border: "1px solid rgba(255, 59, 48, 0.2)",
+                    color: "var(--red)",
+                    fontSize: "14px",
+                  }}
+                >
+                  Couldn&apos;t send — email{" "}
+                  <a href={`mailto:${profile.contact.email}`} style={{ color: "var(--red)", textDecoration: "underline" }}>
+                    {profile.contact.email}
+                  </a>{" "}
+                  directly.
+                </div>
+              )}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
                 <div className="formField">
                   <label className="formLabel" htmlFor="footer-name">Name</label>
