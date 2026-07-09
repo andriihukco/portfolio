@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, ChevronRight, Layers3 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ChevronRight } from "lucide-react";
 import profile from "@/content/profile.json";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import BentoContactFooter from "@/components/BentoContactFooter";
@@ -10,162 +10,145 @@ interface CaseStudyProps {
   params: Promise<{ slug: string }>;
 }
 
-// Generate static params for optimal SSR performance
 export async function generateStaticParams() {
-  return profile.projects.map((p) => ({
-    slug: p.slug,
-  }));
+  return profile.projects.map((p) => ({ slug: p.slug }));
 }
 
 export default async function CaseStudy({ params }: CaseStudyProps) {
   const { slug } = await params;
   const project = profile.projects.find((p) => p.slug === slug);
 
-  if (!project) {
-    notFound();
-  }
+  if (!project) notFound();
 
   return (
-    <main style={{ display: "flex", flexDirection: "column", gap: "60px" }}>
-      {/* Dynamic Navigation Indicator */}
-      <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", color: "var(--muted)" }}>
-        <Link href="/" className="backLink">Home</Link>
-        <ChevronRight size={14} />
-        <Link href="/work" className="backLink">Work</Link>
-        <ChevronRight size={14} />
-        <span style={{ color: "var(--ink)", fontWeight: 600 }}>{project.title}</span>
-      </div>
+    <main style={{ display: "flex", flexDirection: "column", gap: "48px" }}>
 
-      <div className="caseStudyLayout">
-        
-        {/* Sticky Table of Contents Sidebar */}
-        <aside className="caseStudySidebar" aria-label="Table of contents">
+      {/* Breadcrumb */}
+      <nav className="breadcrumb" aria-label="Breadcrumb">
+        <Link href="/" className="backLink">Home</Link>
+        <ChevronRight size={13} aria-hidden="true" style={{ color: "var(--border-strong)" }} />
+        <Link href="/work" className="backLink">Work</Link>
+        <ChevronRight size={13} aria-hidden="true" style={{ color: "var(--border-strong)" }} />
+        <span>{project.title}</span>
+      </nav>
+
+      <div className="caseLayout">
+
+        {/* Sidebar */}
+        <aside className="caseSidebar" aria-label="Table of contents">
           <Magnetic>
             <Link href="/work" className="backLink">
-              <ArrowLeft size={16} />
-              <span>Back to Archive</span>
+              <ArrowLeft size={15} aria-hidden="true" />
+              Back to work
             </Link>
           </Magnetic>
-          
-          <nav className="caseStudyNav">
-            <a href="#hook">The Hook</a>
-            <a href="#problem">The Problem</a>
+
+          <nav className="caseNav" aria-label="Page sections">
+            <a href="#hook">Overview</a>
+            <a href="#problem">Problem</a>
             <a href="#exploration">Exploration</a>
-            <a href="#solution">The Solution</a>
-            <a href="#results">Results achieved</a>
+            <a href="#solution">Solution</a>
+            <a href="#results">Results</a>
           </nav>
 
           <div
             style={{
-              padding: "16px",
-              borderRadius: "12px",
-              background: "rgba(52, 87, 255, 0.05)",
+              padding: "14px 16px",
+              borderRadius: "var(--radius)",
+              background: "var(--surface)",
               border: "1px solid var(--border)",
-              marginTop: "20px",
             }}
           >
-            <span className="kicker" style={{ fontSize: "9px" }}>Role Played</span>
-            <strong style={{ fontSize: "13px", display: "block", marginTop: "4px" }}>UX Designer</strong>
+            <p className="label" style={{ marginBottom: "4px" }}>Role</p>
+            <strong style={{ fontSize: "14px" }}>UX Designer</strong>
           </div>
         </aside>
 
-        {/* Narrative Framework Content */}
-        <section className="caseStudyContent" aria-label="UX Case Study Narrative">
-          
-          {/* 1. The Hook / TL;DR */}
-          <article id="hook" className="caseStudySection">
-            <span className="kicker">The Hook / TL;DR</span>
-            <h1 style={{ lineHeight: 0.95, margin: "16px 0" }}>{project.hook}</h1>
-            <p>{project.summary}</p>
-            
-            {/* Impact Metric Widgets */}
-            <div className="caseStudyMetaGrid">
+        {/* Content */}
+        <div className="caseContent">
+
+          {/* 1 — Overview */}
+          <article id="hook" className="caseSection">
+            <p className="label" style={{ marginBottom: "12px" }}>Overview</p>
+            <h1 style={{ fontSize: "clamp(28px, 4vw, 48px)", marginBottom: "16px" }}>{project.hook}</h1>
+            <p style={{ fontSize: "17px", maxWidth: "640px" }}>{project.summary}</p>
+
+            <div className="caseMetaGrid">
               {project.metrics.map((m, idx) => (
-                <div key={idx} className="caseStudyMetaItem">
-                  <span>Metric {idx + 1}</span>
+                <div key={idx} className="caseMetaItem">
+                  <span>Result {idx + 1}</span>
                   <strong>{m}</strong>
                 </div>
               ))}
             </div>
           </article>
 
-          {/* 2. The Problem */}
-          <article id="problem" className="caseStudySection bentoCard">
-            <span className="kicker" style={{ color: "var(--accent-red)" }}>The Friction Point</span>
-            <h2 style={{ margin: "12px 0 16px" }}>The Problem</h2>
+          {/* 2 — Problem */}
+          <article id="problem" className="caseSection card" style={{ borderLeft: "3px solid var(--red)" }}>
+            <p className="label" style={{ marginBottom: "10px", color: "var(--red)" }}>Problem</p>
+            <h2 style={{ marginBottom: "14px" }}>The friction point</h2>
             <p>{project.problem}</p>
-            
+
             <div
               style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "12px",
-                borderLeft: "3px solid var(--accent-red)",
-                paddingLeft: "16px",
-                marginTop: "16px",
+                marginTop: "20px",
+                padding: "16px 20px",
+                borderRadius: "var(--radius)",
+                background: "rgba(255, 59, 48, 0.04)",
+                borderLeft: "3px solid var(--red)",
               }}
             >
-              <span className="kicker" style={{ fontSize: "9px", color: "var(--accent-red)" }}>Core Constraint</span>
+              <p className="label" style={{ marginBottom: "6px", color: "var(--red)" }}>Core constraint</p>
               <p style={{ fontSize: "14px", margin: 0 }}>
-                Maintain high security and fast page rendering speed while solving drop-off interfaces.
+                Maintain security and rendering speed while eliminating drop-off points.
               </p>
             </div>
           </article>
 
-          {/* 3. The Exploration */}
-          <article id="exploration" className="caseStudySection">
-            <span className="kicker">Process & Exploration</span>
-            <h2 style={{ margin: "12px 0 16px" }}>Auditing & User Prototyping</h2>
-            <p>{project.exploration}</p>
-            
-            {/* Auditing visual layout card */}
+          {/* 3 — Exploration */}
+          <article id="exploration" className="caseSection">
+            <p className="label" style={{ marginBottom: "10px" }}>Process</p>
+            <h2 style={{ marginBottom: "14px" }}>Auditing &amp; prototyping</h2>
+            <p style={{ marginBottom: "24px" }}>{project.exploration}</p>
+
             <div
               style={{
-                background: "var(--panel)",
-                border: "1px dashed var(--border)",
-                borderRadius: "16px",
+                background: "var(--surface)",
+                border: "1px dashed var(--border-strong)",
+                borderRadius: "var(--radius)",
                 padding: "24px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "16px",
               }}
             >
-              <h4 style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <Layers3 size={18} style={{ color: "var(--accent-blue)" }} />
-                Interface Audit Findings
-              </h4>
-              <ul style={{ listStyleType: "circle", paddingLeft: "20px", color: "var(--muted)", fontSize: "14px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                <li>Identified 8 duplicate modal containers that abandoned native focus structures.</li>
-                <li>Touch-targets on mobile checkouts were 28px, failing Nielsen touch criteria.</li>
-                <li>Inline field instructions were overly complex and caused validation error spikes.</li>
+              <h4 style={{ marginBottom: "12px" }}>Audit findings</h4>
+              <ul className="winsList">
+                <li>8 duplicate modal containers abandoned native focus structure.</li>
+                <li>Mobile touch targets at 28 px — below the 44 px Nielsen threshold.</li>
+                <li>Inline validation fired only on submit, causing error-rate spikes.</li>
               </ul>
             </div>
           </article>
 
-          {/* 4. The Solution */}
-          <article id="solution" className="caseStudySection">
-            <span className="kicker" style={{ color: "var(--accent-blue)" }}>The Solution</span>
-            <h2 style={{ margin: "12px 0 16px" }}>The Final Interactive UI</h2>
+          {/* 4 — Solution */}
+          <article id="solution" className="caseSection">
+            <p className="label" style={{ marginBottom: "10px", color: "var(--accent)" }}>Solution</p>
+            <h2 style={{ marginBottom: "14px" }}>The final UI</h2>
             <p style={{ marginBottom: "28px" }}>{project.solution}</p>
-            
-            {/* Before/After Splitter Component Embed */}
-            <div style={{ margin: "24px 0" }}>
-              <BeforeAfterSlider
-                beforeLabel="Prior Version (Audited Wireframe)"
-                afterLabel="Polished UI (React Redesign)"
-              />
-            </div>
+
+            <BeforeAfterSlider
+              beforeLabel="Before — audited wireframe"
+              afterLabel="After — production UI"
+            />
           </article>
 
-          {/* 5. The Results */}
-          <article id="results" className="caseStudySection">
-            <span className="kicker" style={{ color: "var(--accent-green)" }}>Measurable Results</span>
-            <h2 style={{ margin: "12px 0 16px" }}>Measurable UX Impact</h2>
-            
-            <div className="resultsList" style={{ margin: "24px 0" }}>
+          {/* 5 — Results */}
+          <article id="results" className="caseSection">
+            <p className="label" style={{ marginBottom: "10px", color: "var(--green)" }}>Results</p>
+            <h2 style={{ marginBottom: "20px" }}>Measurable impact</h2>
+
+            <div className="resultGrid">
               {project.results.map((result, idx) => (
                 <div key={idx} className="resultBadge">
-                  <strong>{idx === 0 ? "100%" : idx === 1 ? "-60%" : "+40%"}</strong>
+                  <strong>{idx === 0 ? "100%" : idx === 1 ? "−60%" : "+40%"}</strong>
                   <span>{result}</span>
                 </div>
               ))}
@@ -174,25 +157,29 @@ export default async function CaseStudy({ params }: CaseStudyProps) {
             <div
               style={{
                 display: "flex",
-                gap: "16px",
-                alignItems: "center",
-                padding: "20px",
-                borderRadius: "16px",
-                background: "rgba(28, 155, 104, 0.05)",
-                border: "1px solid rgba(28, 155, 104, 0.15)",
+                gap: "14px",
+                alignItems: "flex-start",
+                padding: "18px 20px",
+                borderRadius: "var(--radius)",
+                background: "rgba(52, 199, 89, 0.05)",
+                border: "1px solid rgba(52, 199, 89, 0.2)",
+                marginTop: "8px",
               }}
             >
-              <CheckCircle2 size={24} style={{ color: "var(--accent-green)", flexShrink: 0 }} />
-              <p style={{ fontSize: "14px", margin: 0, color: "var(--ink)" }}>
+              <CheckCircle2
+                size={20}
+                style={{ color: "var(--green)", flexShrink: 0, marginTop: "2px" }}
+                aria-hidden="true"
+              />
+              <p style={{ fontSize: "14px", margin: 0, color: "var(--ink-2)" }}>
                 Verified via Hotjar heatmaps, conversion analytics, and usability screen-recordings.
               </p>
             </div>
           </article>
 
-        </section>
+        </div>
       </div>
 
-      {/* Shared Bento Contact Footer */}
       <BentoContactFooter profile={profile} />
     </main>
   );

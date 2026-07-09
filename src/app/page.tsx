@@ -1,165 +1,169 @@
 import Link from "next/link";
-import { ArrowUpRight, Layers3, Mail, Sparkles } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import profile from "@/content/profile.json";
 import BentoContactFooter from "@/components/BentoContactFooter";
 import Magnetic from "@/components/Magnetic";
 import LocationTimeWidget from "@/components/LocationTimeWidget";
 
 export default function Home() {
-  // Duplicate testimonials to achieve seamless infinite marquee loop
   const marqueeItems = [...profile.testimonials, ...profile.testimonials];
 
   return (
-    <main className="bentoGrid">
-      {/* Hero Section Card */}
-      <article className="bentoCard heroCard span-3 row-2">
-        <span className="kicker">{profile.person.role}</span>
-        <h1>{profile.person.headline}</h1>
-        <div className="introLines" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          {profile.person.intro.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-        </div>
-        <div className="heroActions">
-          <Magnetic>
-            <Link className="button primary" href="/contact">
-              <Mail size={18} aria-hidden="true" />
-              {profile.microcopy.openEmail}
-            </Link>
-          </Magnetic>
-          <Magnetic>
-            <Link className="button" href="/work">
-              {profile.microcopy.lookAround}
-            </Link>
-          </Magnetic>
-        </div>
-      </article>
+    <main>
+      <div className="homeGrid">
 
-      {/* Profile/Avatar Bento Card */}
-      <article className="bentoCard avatarCard">
-        <div className="avatarCircle" aria-hidden="true">
-          AH
-        </div>
-        <div>
-          <h3>@{profile.person.handle}</h3>
-          <p>{profile.person.location}</p>
-        </div>
-        <Magnetic>
-          <Link className="iconButton" href="/about" aria-label="Read full bio and CV">
-            <ArrowUpRight size={18} />
-          </Link>
-        </Magnetic>
-      </article>
-
-      {/* Location · Time Widget */}
-      <div className="span-2">
-        <LocationTimeWidget />
-      </div>
-
-      {/* Interactive Stats Block */}
-      <article className="bentoCard statsCard">
-        <span className="kicker">Metrics achieved</span>
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          {profile.stats.map((stat) => (
-            <div
-              key={stat.label}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                borderBottom: "1px solid var(--border)",
-                paddingBottom: "8px",
-              }}
-            >
-              <strong style={{ fontSize: "28px", color: "var(--ink)" }}>{stat.value}</strong>
-              <span style={{ fontSize: "12px", color: "var(--muted)", fontWeight: 500 }}>{stat.label}</span>
-            </div>
-          ))}
-        </div>
-      </article>
-
-      {/* Selected Work Grid Card */}
-      <section className="bentoCard span-2 row-2" aria-labelledby="work-title">
-        <div className="projectGrid">
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
-            <div>
-              <span className="kicker">{profile.sections.selectedWorkEyebrow}</span>
-              <h2 id="work-title">{profile.sections.selectedWorkTitle}</h2>
-            </div>
-            <Layers3 size={24} aria-hidden="true" style={{ color: "var(--muted)" }} />
+        {/* ── Hero ── */}
+        <article className="cell-hero" aria-labelledby="hero-heading">
+          <p className="heroKicker">{profile.person.role}</p>
+          <h1 id="hero-heading" className="heroTitle">{profile.person.headline}</h1>
+          <div className="heroBody">
+            {profile.person.intro.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
           </div>
-          
-          <div style={{ display: "flex", flexDirection: "column", gap: "12px", width: "100%" }}>
+          <div className="heroActions">
+            <Magnetic>
+              <Link className="btn btn-primary" href="/contact">
+                <Mail size={16} aria-hidden="true" />
+                {profile.microcopy.openEmail}
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <Link className="btn" href="/work">
+                {profile.microcopy.lookAround}
+              </Link>
+            </Magnetic>
+          </div>
+        </article>
+
+        {/* ── Profile ── */}
+        <article className="cell-profile" aria-label="Profile summary">
+          <div className="avatarMark" aria-hidden="true">AH</div>
+          <div>
+            <p className="profileHandle">@{profile.person.handle}</p>
+            <p className="profileLocation">{profile.person.location}</p>
+          </div>
+          <div className="profileSpacer" />
+          <Magnetic>
+            <Link className="iconBtn" href="/about" aria-label="Read full bio and CV">
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </Magnetic>
+        </article>
+
+        {/* ── Time Widget ── */}
+        <div className="cell-time">
+          <LocationTimeWidget />
+        </div>
+
+        {/* ── Stats ── */}
+        <article className="cell-stats" aria-label="Key metrics">
+          <p className="label" style={{ marginBottom: "6px" }}>Metrics</p>
+          <dl className="statsList">
+            {profile.stats.map((stat) => (
+              <div className="statRow" key={stat.label}>
+                <dt className="statLabel">{stat.label}</dt>
+                <dd className="statValue">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+
+        {/* ── Selected Work ── */}
+        <section className="cell-work" aria-labelledby="work-heading">
+          <div className="sectionHeader">
+            <div>
+              <p className="label">{profile.sections.selectedWorkEyebrow}</p>
+              <h2 id="work-heading" className="cellTitle" style={{ marginTop: "4px" }}>
+                {profile.sections.selectedWorkTitle}
+              </h2>
+            </div>
+            <Link href="/work" className="btn btn-sm" aria-label="View all case studies">
+              View all
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+          <nav className="projectList" aria-label="Selected projects">
             {profile.projects.map((project) => (
               <Link
                 href={`/work/${project.slug}`}
                 key={project.slug}
-                className={`projectItem ${project.accent}`}
+                className="projectRow"
+                aria-label={`${project.title} — ${project.type}`}
               >
-                <div className="projectItemHeader">
-                  <span>{project.type}</span>
-                  <ArrowUpRight size={18} aria-hidden="true" />
+                <span className={`projectAccent projectAccent-${project.accent}`} aria-hidden="true" />
+                <div className="projectRowBody">
+                  <p className="projectRowType">{project.type}</p>
+                  <p className="projectRowTitle">{project.title}</p>
+                  <p className="projectRowSummary">{project.summary}</p>
+                  <div className="projectMetrics" aria-label="Project metrics">
+                    {project.metrics.slice(0, 2).map((m) => (
+                      <span className="projectMetric" key={m}>{m}</span>
+                    ))}
+                  </div>
                 </div>
-                <h4>{project.title}</h4>
-                <p>{project.summary}</p>
-                <div className="projectMetricsList">
-                  {project.metrics.slice(0, 2).map((m) => (
-                    <span key={m}>{m}</span>
-                  ))}
-                </div>
+                <ArrowUpRight size={16} className="projectRowArrow" aria-hidden="true" />
               </Link>
             ))}
+          </nav>
+        </section>
+
+        {/* ── Heuristics ── */}
+        <article className="cell-heuristics" aria-labelledby="heuristics-heading">
+          <p className="label">{profile.sections.usabilityEyebrow}</p>
+          <h2 id="heuristics-heading" className="cellTitle" style={{ marginTop: "4px", marginBottom: "4px" }}>
+            {profile.sections.usabilityTitle}
+          </h2>
+          <div className="tagList" role="list" aria-label="Nielsen heuristics applied">
+            {profile.heuristics.slice(0, 6).map((item) => (
+              <span className="tag" key={item} role="listitem">{item}</span>
+            ))}
+            <span className="tag tag-outline" aria-label="4 more heuristics">+4 more</span>
           </div>
-        </div>
-      </section>
+        </article>
 
-      {/* Heuristics Checklist Block */}
-      <article className="bentoCard span-2">
-        <div>
-          <span className="kicker">{profile.sections.usabilityEyebrow}</span>
-          <h2>{profile.sections.usabilityTitle}</h2>
-        </div>
-        <div className="detailTags" style={{ marginTop: "16px" }}>
-          {profile.heuristics.slice(0, 6).map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-          <span style={{ background: "transparent", border: "1px dashed var(--border)" }}>+4 more standards</span>
-        </div>
-      </article>
+        {/* ── Skills ── */}
+        <article className="cell-skills" aria-labelledby="skills-heading">
+          <p className="label">Core capabilities</p>
+          <h2 id="skills-heading" className="cellTitle" style={{ marginTop: "4px", marginBottom: "4px" }}>
+            {profile.sections.skillsTitle}
+          </h2>
+          <div className="tagList" role="list" aria-label="Skills and tools">
+            {profile.skills.slice(0, 8).map((skill) => (
+              <span className="tag" key={skill} role="listitem">{skill}</span>
+            ))}
+          </div>
+        </article>
 
-      {/* Skills / Stack Block */}
-      <article className="bentoCard span-2">
-        <div>
-          <span className="kicker">Core Capabilities</span>
-          <h2>{profile.sections.skillsTitle}</h2>
-        </div>
-        <div className="detailTags" style={{ marginTop: "16px" }}>
-          {profile.skills.slice(0, 7).map((skill) => (
-            <span key={skill} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-              <Sparkles size={12} style={{ color: "var(--accent-blue)" }} />
-              {skill}
-            </span>
-          ))}
-        </div>
-      </article>
-
-      {/* Testimonials Marquee Block */}
-      <section className="testimonialsSection span-4" aria-label="Testimonials and Recommendations">
-        <div className="marqueeContainer">
-          {marqueeItems.map((testimonial, idx) => (
-            <div className="testimonialCard" key={`${testimonial.author}-${idx}`}>
-              <p>“{testimonial.quote}”</p>
-              <div className="testimonialAuthor">
-                <strong>{testimonial.author}</strong>
-                <span>{testimonial.role}, {testimonial.company}</span>
+        {/* ── Testimonials ── */}
+        <section className="cell-testimonials marqueeWrap" aria-label="Testimonials">
+          <div className="marqueeTrack" aria-hidden="true">
+            {marqueeItems.map((t, idx) => (
+              <div className="testimonialCard" key={`${t.author}-${idx}`}>
+                <p className="testimonialQuote">&ldquo;{t.quote}&rdquo;</p>
+                <div className="testimonialAuthor">
+                  <strong>{t.author}</strong>
+                  <span>{t.role}, {t.company}</span>
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+          {/* Accessible static version for screen readers */}
+          <div className="sr-only">
+            {profile.testimonials.map((t) => (
+              <blockquote key={t.author}>
+                <p>{t.quote}</p>
+                <footer>{t.author}, {t.role} at {t.company}</footer>
+              </blockquote>
+            ))}
+          </div>
+        </section>
 
-      {/* Bento Contact Footer (Full Width Footer Span) */}
-      <div className="span-4" style={{ marginTop: "20px" }}>
-        <BentoContactFooter profile={profile} />
+        {/* ── Footer ── */}
+        <div className="cell-footer">
+          <BentoContactFooter profile={profile} />
+        </div>
+
       </div>
     </main>
   );

@@ -8,7 +8,7 @@ import Magnetic from "@/components/Magnetic";
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -19,22 +19,21 @@ export default function ContactPage() {
   };
 
   const validate = () => {
-    const nextErrors: { [key: string]: string } = {};
-    if (!form.name.trim()) nextErrors.name = "Name is required";
+    const next: Record<string, string> = {};
+    if (!form.name.trim()) next.name = "Name is required";
     if (!form.email.trim()) {
-      nextErrors.email = "Email is required";
+      next.email = "Email is required";
     } else if (!/\S+@\S+\.\S+/.test(form.email)) {
-      nextErrors.email = "Please enter a valid email";
+      next.email = "Please enter a valid email";
     }
-    if (!form.message.trim()) nextErrors.message = "Message is required";
-    setErrors(nextErrors);
-    return Object.keys(nextErrors).length === 0;
+    if (!form.message.trim()) next.message = "Message is required";
+    setErrors(next);
+    return Object.keys(next).length === 0;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-
     setStatus("sending");
     setTimeout(() => {
       setStatus("success");
@@ -50,111 +49,114 @@ export default function ContactPage() {
         alignItems: "center",
         justifyContent: "center",
         minHeight: "60vh",
-        gap: "24px",
+        gap: "20px",
       }}
     >
-      {/* Contact Card Wrapper */}
       <section
-        className="bentoCard"
-        style={{
-          width: "100%",
-          maxWidth: "540px",
-          padding: "40px",
-          display: "flex",
-          flexDirection: "column",
-          gap: "20px",
-        }}
+        className="card"
+        style={{ width: "100%", maxWidth: "520px" }}
         aria-labelledby="contact-heading"
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px" }}>
           <Magnetic>
             <Link href="/" className="backLink" aria-label="Back to home">
-              <ArrowLeft size={16} />
-              <span>Back</span>
+              <ArrowLeft size={15} aria-hidden="true" />
+              Back
             </Link>
           </Magnetic>
-          <span className="kicker" style={{ marginBottom: 0 }}>Get in Touch</span>
+          <span className="label" style={{ marginBottom: 0 }}>Get in touch</span>
         </div>
 
-        <h1 id="contact-heading" style={{ fontSize: "clamp(28px, 4vw, 42px)", marginBottom: 0 }}>
-          {"Let's design together."}
+        <h1 id="contact-heading" style={{ fontSize: "clamp(26px, 4vw, 40px)", marginBottom: "8px" }}>
+          Let&rsquo;s design together.
         </h1>
-        <p>Drop a line with your ideas, requirements, or availability queries.</p>
+        <p style={{ marginBottom: "4px" }}>
+          Drop a line with your ideas, requirements, or availability queries.
+        </p>
 
         {status === "success" ? (
-          <div className="formSuccess" aria-live="polite">
+          <div className="formSuccess fadeIn" aria-live="polite" role="status">
             <div className="successIcon">
-              <Check size={32} />
+              <Check size={28} aria-hidden="true" />
             </div>
-            <h3>Message Sent!</h3>
-            <p>I will review your message and reply via email within 12 hours.</p>
-            <button className="button" onClick={() => setStatus("idle")} type="button">
-              Send Another
+            <h3>Message sent</h3>
+            <p>I&apos;ll review and reply within 12 hours.</p>
+            <button className="btn" onClick={() => setStatus("idle")} type="button">
+              Send another
             </button>
           </div>
         ) : (
-          <form className="contactForm" onSubmit={handleSubmit} noValidate>
+          <form className="contactForm" onSubmit={handleSubmit} noValidate aria-label="Contact form">
             <div className="formField">
+              <label className="formLabel" htmlFor="contact-name">Name</label>
               <input
+                id="contact-name"
                 type="text"
                 name="name"
                 value={form.name}
                 onChange={handleChange}
-                placeholder="Name"
-                className={errors.name ? "error" : ""}
+                placeholder="Your name"
+                className={`formInput${errors.name ? " error" : ""}`}
                 disabled={status === "sending"}
                 aria-invalid={!!errors.name}
-                aria-describedby={errors.name ? "name-error" : undefined}
+                aria-describedby={errors.name ? "name-err" : undefined}
+                autoComplete="name"
               />
-              {errors.name && <span id="name-error" className="errorMsg">{errors.name}</span>}
+              {errors.name && <span id="name-err" className="errorMsg" role="alert">{errors.name}</span>}
             </div>
 
             <div className="formField">
+              <label className="formLabel" htmlFor="contact-email">Email</label>
               <input
+                id="contact-email"
                 type="email"
                 name="email"
                 value={form.email}
                 onChange={handleChange}
-                placeholder="Email Address"
-                className={errors.email ? "error" : ""}
+                placeholder="you@example.com"
+                className={`formInput${errors.email ? " error" : ""}`}
                 disabled={status === "sending"}
                 aria-invalid={!!errors.email}
-                aria-describedby={errors.email ? "email-error" : undefined}
+                aria-describedby={errors.email ? "email-err" : undefined}
+                autoComplete="email"
               />
-              {errors.email && <span id="email-error" className="errorMsg">{errors.email}</span>}
+              {errors.email && <span id="email-err" className="errorMsg" role="alert">{errors.email}</span>}
             </div>
 
             <div className="formField">
+              <label className="formLabel" htmlFor="contact-message">Message</label>
               <textarea
+                id="contact-message"
                 name="message"
                 value={form.message}
                 onChange={handleChange}
-                placeholder="How can I help you?"
+                placeholder="How can I help?"
                 rows={5}
-                className={errors.message ? "error" : ""}
+                className={`formTextarea${errors.message ? " error" : ""}`}
                 disabled={status === "sending"}
                 aria-invalid={!!errors.message}
-                aria-describedby={errors.message ? "message-error" : undefined}
+                aria-describedby={errors.message ? "message-err" : undefined}
               />
-              {errors.message && <span id="message-error" className="errorMsg">{errors.message}</span>}
+              {errors.message && <span id="message-err" className="errorMsg" role="alert">{errors.message}</span>}
             </div>
 
             <Magnetic>
               <button
-                className="button primary formSubmit"
-                style={{ width: "100%", justifyContent: "center" }}
+                className="btn btn-primary"
+                style={{ alignSelf: "flex-start" }}
                 disabled={status === "sending"}
                 type="submit"
+                aria-live="polite"
               >
                 {status === "sending" ? (
                   <>
-                    <Loader2 className="spinner" size={16} />
-                    Sending Message...
+                    <Loader2 className="spinner" size={15} aria-hidden="true" />
+                    Sending…
                   </>
                 ) : (
                   <>
-                    Submit Inquiry
-                    <Send size={16} style={{ marginLeft: "4px" }} />
+                    Send message
+                    <Send size={15} aria-hidden="true" />
                   </>
                 )}
               </button>
@@ -163,13 +165,12 @@ export default function ContactPage() {
         )}
       </section>
 
-      {/* Direct contact link */}
-      <div style={{ display: "flex", gap: "24px", color: "var(--muted)", fontSize: "14px" }}>
-        <a href={`mailto:${profile.contact.email}`} className="backLink" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-          <Mail size={14} />
+      <div style={{ display: "flex", gap: "20px", color: "var(--muted)", fontSize: "14px", alignItems: "center" }}>
+        <a href={`mailto:${profile.contact.email}`} className="backLink">
+          <Mail size={14} aria-hidden="true" />
           {profile.contact.email}
         </a>
-        <span>•</span>
+        <span aria-hidden="true">·</span>
         <span>Kyiv, Ukraine</span>
       </div>
     </main>

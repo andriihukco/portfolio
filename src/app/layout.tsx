@@ -29,19 +29,25 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+      </head>
       <body>
-        {/* Decorative canvas animation */}
+        {/* Skip to main content – WCAG 2.4.1 (CSS-only, no JS needed) */}
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+
         <InteractiveBackground />
-        
-        {/* Custom cursor tracking overlay */}
         <CustomCursor />
-        
+
         <div className="shell">
-          {/* Global navigation menu with progress bar */}
           <Navigation profile={profile} />
-          
-          {/* Main page content view */}
-          {children}
+          <div id="main-content">
+            {children}
+          </div>
         </div>
       </body>
     </html>

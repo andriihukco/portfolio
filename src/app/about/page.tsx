@@ -1,156 +1,158 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Download, Loader2, Sparkles } from "lucide-react";
+import { Check, Download, Loader2 } from "lucide-react";
 import profile from "@/content/profile.json";
 import BentoContactFooter from "@/components/BentoContactFooter";
 import Magnetic from "@/components/Magnetic";
 
-
 export default function AboutPage() {
   const [activeExp, setActiveExp] = useState<number>(0);
   const [downloadState, setDownloadState] = useState<"idle" | "loading" | "success">("idle");
-
   const currentJob = profile.experience[activeExp];
 
   const handleDownload = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     setDownloadState("loading");
-    
-    // Simulate tracking download success
     setTimeout(() => {
       setDownloadState("success");
-      // Trigger actual download after tracking simulation
       const link = document.createElement("a");
       link.href = profile.contact.cvPath;
       link.download = "Andrii-Huk_CV.pdf";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-
-      // Reset back to idle after 3 seconds
-      setTimeout(() => {
-        setDownloadState("idle");
-      }, 3000);
+      setTimeout(() => setDownloadState("idle"), 3000);
     }, 1200);
   };
 
   return (
-    <main style={{ display: "flex", flexDirection: "column", gap: "45px" }}>
-      {/* Intro Bio Card */}
-      <section className="bentoCard" style={{ display: "flex", flexDirection: "column", gap: "16px" }} aria-labelledby="about-title">
-        <span className="kicker">About Andrii</span>
-        <h1 id="about-title" style={{ fontSize: "clamp(32px, 5vw, 54px)", marginBottom: 0 }}>The Craft Behind the Interface.</h1>
-        <p style={{ maxWidth: "760px", fontSize: "18px" }}>
-          I am a Product Designer specializing in design systems, visual stability, and responsive engineering. 
+    <main>
+      {/* Bio */}
+      <section className="card" aria-labelledby="about-heading" style={{ marginBottom: "40px" }}>
+        <p className="label" style={{ marginBottom: "12px" }}>About</p>
+        <h1 id="about-heading">The craft behind the interface.</h1>
+        <p style={{ maxWidth: "680px", marginTop: "16px", fontSize: "18px", color: "var(--ink-2)" }}>
+          Product designer specialising in design systems, visual stability, and responsive engineering.
           I build products that feel obvious, lightweight, and fully accessible.
         </p>
       </section>
 
-      {/* Interactive Timeline & CareerWins Bento Panel */}
-      <section aria-label="Interactive Employment History">
-        <h2 style={{ marginBottom: "20px" }}>{profile.sections.experienceTitle}</h2>
-        <div className="bentoGrid">
-          
-          {/* Vertical Timeline Picker */}
-          <div className="bentoCard span-2" style={{ gap: "16px" }}>
-            <span className="kicker">{profile.sections.experienceEyebrow}</span>
-            <div className="experienceList">
+      {/* Experience */}
+      <section aria-labelledby="exp-heading" style={{ marginBottom: "40px" }}>
+        <h2 id="exp-heading" style={{ marginBottom: "16px" }}>{profile.sections.experienceTitle}</h2>
+        <div className="expGrid">
+          {/* Timeline Selector */}
+          <div className="card" style={{ padding: "16px" }}>
+            <p className="label" style={{ marginBottom: "8px", padding: "0 8px" }}>
+              {profile.sections.experienceEyebrow}
+            </p>
+            <div
+              className="timelineList"
+              role="tablist"
+              aria-label="Experience timeline"
+            >
               {profile.experience.map((exp, idx) => (
                 <button
                   key={exp.company}
-                  className={`timelineItem ${activeExp === idx ? "activeTimeline" : ""}`}
-                  style={{
-                    borderLeft: activeExp === idx ? "4px solid var(--accent-blue)" : "1px solid transparent",
-                    background: activeExp === idx ? "var(--panel-hover)" : undefined,
-                  }}
+                  className={`timelineBtn ${activeExp === idx ? "active" : ""}`}
                   onClick={() => setActiveExp(idx)}
                   type="button"
+                  role="tab"
+                  aria-selected={activeExp === idx}
+                  aria-controls="exp-detail-panel"
+                  id={`exp-tab-${idx}`}
                 >
-                  <span className="period">{exp.period}</span>
+                  <span className="timelinePeriod">{exp.period}</span>
                   <div>
-                    <strong>{exp.role}</strong>
-                    <div className="comp">{exp.company}</div>
+                    <div className="timelineRole">{exp.role}</div>
+                    <div className="timelineCompany">{exp.company}</div>
                   </div>
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Dynamic Details Reveal Block */}
-          <article className="bentoCard span-2" style={{ background: "linear-gradient(135deg, var(--panel), rgba(52,87,255,0.02))" }}>
-            <div>
-              <span className="kicker" style={{ color: "var(--accent-blue)" }}>Career Win Deep-Dive</span>
-              <h3 style={{ fontSize: "24px", margin: "8px 0 12px" }}>{currentJob.role} at {currentJob.company}</h3>
-              <p style={{ marginBottom: "20px" }}>{currentJob.summary}</p>
-              
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px", borderLeft: "3px solid var(--accent-green)", paddingLeft: "16px", marginBottom: "20px" }}>
-                <span className="kicker" style={{ fontSize: "9px", color: "var(--accent-green)", marginBottom: 0 }}>Measurable Impact</span>
-                <p style={{ fontSize: "14px", margin: 0, fontWeight: 500, color: "var(--ink)" }}>
+          {/* Detail Panel */}
+          <div
+            className="card"
+            id="exp-detail-panel"
+            role="tabpanel"
+            aria-labelledby={`exp-tab-${activeExp}`}
+          >
+            <div className="expDetail">
+              <div>
+                <p className="label" style={{ marginBottom: "6px" }}>Career win</p>
+                <h3>{currentJob.role} at {currentJob.company}</h3>
+                <p style={{ marginTop: "10px" }}>{currentJob.summary}</p>
+              </div>
+
+              <div className="impactBlock">
+                <p className="label" style={{ marginBottom: "6px", color: "var(--green)" }}>
+                  Measurable impact
+                </p>
+                <p style={{ fontSize: "15px", color: "var(--ink-2)", margin: 0 }}>
                   {currentJob.impact}
                 </p>
               </div>
 
-              {/* Wins List */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                <span className="kicker" style={{ fontSize: "9px" }}>Major Accomplishments</span>
-                <ul style={{ listStyleType: "square", paddingLeft: "18px", color: "var(--muted)", fontSize: "13px", display: "flex", flexDirection: "column", gap: "6px" }}>
-                  {currentJob.wins.map((win, index) => (
-                    <li key={index}>{win}</li>
+              <div>
+                <p className="label" style={{ marginBottom: "8px" }}>Accomplishments</p>
+                <ul className="winsList" aria-label="Key accomplishments">
+                  {currentJob.wins.map((win, i) => (
+                    <li key={i}>{win}</li>
                   ))}
                 </ul>
               </div>
-            </div>
 
-            {/* Tools list */}
-            <div style={{ borderTop: "1px solid var(--border)", paddingTop: "16px", marginTop: "24px" }}>
-              <span className="kicker" style={{ fontSize: "9px" }}>Tools Applied</span>
-              <div className="detailTags" style={{ marginTop: "8px" }}>
-                {currentJob.tools.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
+              <div style={{ borderTop: "1px solid var(--border)", paddingTop: "16px" }}>
+                <p className="label" style={{ marginBottom: "8px" }}>Tools applied</p>
+                <div className="tagList">
+                  {currentJob.tools.map((t) => (
+                    <span className="tag" key={t}>{t}</span>
+                  ))}
+                </div>
               </div>
             </div>
-          </article>
+          </div>
         </div>
       </section>
 
-      {/* In-Browser Resume Preview Section */}
-      <section aria-labelledby="resume-title">
+      {/* Resume */}
+      <section aria-labelledby="resume-heading" style={{ marginBottom: "40px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
-          <h2 id="resume-title">In-Browser Resume</h2>
-          
+          <h2 id="resume-heading">In-browser résumé</h2>
           <Magnetic>
             <a
               id="cv-download"
               href={profile.contact.cvPath}
               onClick={handleDownload}
-              className="button primary"
-              style={{
-                transition: "all 0.3s ease",
-                backgroundColor: downloadState === "success" ? "var(--accent-green)" : undefined,
-                borderColor: downloadState === "success" ? "var(--accent-green)" : undefined,
-              }}
+              className={`btn ${downloadState === "success" ? "btn-primary" : "btn-primary"}`}
+              style={downloadState === "success" ? { background: "var(--green)", borderColor: "var(--green)" } : {}}
               aria-live="polite"
+              aria-label={
+                downloadState === "loading" ? "Downloading CV..." :
+                downloadState === "success" ? "CV downloaded" :
+                "Download CV as PDF"
+              }
             >
-              {downloadState === "loading" && <Loader2 className="spinner" size={16} />}
-              {downloadState === "success" && <Check size={16} />}
-              {downloadState === "idle" && <Download size={16} />}
+              {downloadState === "loading" && <Loader2 className="spinner" size={15} aria-hidden="true" />}
+              {downloadState === "success" && <Check size={15} aria-hidden="true" />}
+              {downloadState === "idle" && <Download size={15} aria-hidden="true" />}
               <span>
-                {downloadState === "loading" && "Tracking..."}
-                {downloadState === "success" && "Downloaded!"}
-                {downloadState === "idle" && "Download PDF"}
+                {downloadState === "loading" ? "Downloading…" :
+                 downloadState === "success" ? "Downloaded" :
+                 "Download PDF"}
               </span>
             </a>
           </Magnetic>
         </div>
 
-        {/* Polished Resume Preview */}
         <div className="resumePreview">
           <header className="resumeHeader">
             <div>
-              <h2>{profile.person.name}</h2>
-              <p style={{ fontSize: "18px", fontWeight: 600, color: "var(--accent-blue)", marginTop: "4px" }}>
+              <h2 style={{ letterSpacing: "-0.03em" }}>{profile.person.name}</h2>
+              <p style={{ fontSize: "17px", fontWeight: 500, color: "var(--accent)", marginTop: "4px" }}>
                 {profile.person.role}
               </p>
             </div>
@@ -162,24 +164,20 @@ export default function AboutPage() {
           </header>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
-            
-            {/* Experience Block */}
             <div className="resumeGrid">
               <span className="resumeSectionTitle">Experience</span>
-              <div className="resumeExperienceList">
+              <div className="resumeExpList">
                 {profile.experience.map((exp) => (
-                  <div key={exp.company} className="resumeRoleBlock">
+                  <div key={exp.company} className="resumeRole">
                     <h4>{exp.role}</h4>
-                    <div className="resumeRoleBlock roleMeta">
+                    <div className="roleMeta">
                       <span>{exp.company}</span>
-                      <span>•</span>
+                      <span aria-hidden="true">·</span>
                       <span>{exp.period}</span>
                     </div>
                     <p style={{ fontSize: "14px", marginBottom: "8px" }}>{exp.summary}</p>
-                    <ul>
-                      {exp.wins.map((w, idx) => (
-                        <li key={idx}>{w}</li>
-                      ))}
+                    <ul aria-label={`Achievements at ${exp.company}`}>
+                      {exp.wins.map((w, i) => <li key={i}>{w}</li>)}
                     </ul>
                   </div>
                 ))}
@@ -188,24 +186,18 @@ export default function AboutPage() {
 
             <hr style={{ border: 0, borderTop: "1px solid var(--border)" }} />
 
-            {/* Skills Block */}
             <div className="resumeGrid">
               <span className="resumeSectionTitle">Toolbox</span>
-              <div className="detailTags">
+              <div className="tagList">
                 {profile.skills.map((skill) => (
-                  <span key={skill} style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                    <Sparkles size={11} style={{ color: "var(--accent-blue)" }} />
-                    {skill}
-                  </span>
+                  <span className="tag" key={skill}>{skill}</span>
                 ))}
               </div>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* Shared Bento Contact Footer */}
       <BentoContactFooter profile={profile} />
     </main>
   );
