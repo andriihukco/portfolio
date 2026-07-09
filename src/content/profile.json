@@ -1,0 +1,199 @@
+{
+  "person": {
+    "name": "Andrii Huk",
+    "handle": "andrii.huk",
+    "role": "Product Designer & UI Engineer",
+    "location": "Kyiv, Ukraine / Remote",
+    "availability": "🟢 Available for selective contract roles",
+    "headline": "Andrii Huk designs hyper-performant interfaces with calm structure and sharp edges.",
+    "intro": [
+      "I design interfaces that make complex products feel calm, direct, and obvious.",
+      "My work blends user research, visual systems, interactive prototyping, and high-detail UI craft.",
+      "I strive for a perfect intersection of technical engineering, accessibility, and visual beauty."
+    ]
+  },
+  "navigation": [
+    { "label": "Home", "path": "/" },
+    { "label": "Work", "path": "/work" },
+    { "label": "About", "path": "/about" },
+    { "label": "Contact", "path": "/contact" }
+  ],
+  "contact": {
+    "email": "ahuk1312@gmail.com",
+    "cvLabel": "CV Status",
+    "cta": "Let’s make your next product feel completely obvious.",
+    "cvStatus": "Verified Local PDF (Ready)",
+    "cvPath": "/Andrii-Huk_CV.pdf",
+    "socials": [
+      { "name": "GitHub", "url": "https://github.com", "handle": "andriihuk" },
+      { "name": "LinkedIn", "url": "https://linkedin.com", "handle": "andrii-huk" },
+      { "name": "Figma", "url": "https://figma.com", "handle": "@andrii" }
+    ]
+  },
+  "sections": {
+    "selectedWorkEyebrow": "Selected work",
+    "selectedWorkTitle": "Elite Case Studies",
+    "usabilityEyebrow": "UX Standards",
+    "usabilityTitle": "10 Nielsen Heuristics, Baked Into UI Design",
+    "experienceEyebrow": "Career Timeline",
+    "experienceTitle": "Horizontal Employment History",
+    "skillsTitle": "Design & Tech Stack",
+    "contactEyebrow": "Get In Touch"
+  },
+  "stats": [
+    { "value": "99%", "label": "Lighthouse Score" },
+    { "value": "44px", "label": "Min Touch Target" },
+    { "value": "3+", "label": "Years Elite Craft" }
+  ],
+  "experience": [
+    {
+      "company": "Metaverse Labs",
+      "role": "Senior UX/UI Designer",
+      "period": "Jan 2024 - Present",
+      "summary": "Led design systems development and spatial UI interactions for Web3 and creator spaces, resulting in streamlined creator onboarding and robust cross-platform component sync.",
+      "impact": "Boosted creator dashboard retention by 22% and reduced frontend layout bugs by 35% through core token integration.",
+      "tools": ["Figma", "React", "Design Tokens", "CSS3"],
+      "wins": [
+        "Architected a spatial interface kit adopted by 5 product teams.",
+        "Refactored onboarding steps from 12 inputs to a sleek, 3-step dynamic progressive disclosure flow.",
+        "Mentored junior designers on layout stability and accessibility standards."
+      ]
+    },
+    {
+      "company": "Fintech Flow",
+      "role": "Product Designer",
+      "period": "Mar 2022 - Dec 2023",
+      "summary": "Designed checkout widgets, invoice generators, and developer portal dashboards. Built a WCAG 2.1 AA compliant library of interactive charts and complex transaction tables.",
+      "impact": "Slashed consumer checkout drop-offs by 30% and improved mobile checkout conversion by 12%.",
+      "tools": ["Figma", "Storybook", "Tailwind CSS", "A11y Audit"],
+      "wins": [
+        "Redesigned the multi-currency transaction card widget with instant client feedback.",
+        "Achieved full screen-reader and keyboard navigability across core payment components.",
+        "Collaborated with 14 engineers to bridge visual spec discrepancies."
+      ]
+    },
+    {
+      "company": "Creative Agency Space",
+      "role": "UI Designer & Prototyper",
+      "period": "Jun 2020 - Feb 2022",
+      "summary": "Crafted highly interactive client experiences, product demos, and visual marketing assets. Focused on performance-driven front-ends and micro-interaction excellence.",
+      "impact": "Shipped 18 high-profile client prototypes that secured over $15M in client Series A/B funding cycles.",
+      "tools": ["Figma", "Vanilla JS", "Webflow", "SVG Animation"],
+      "wins": [
+        "Created an interactive particle map widget that increased client site session durations by 50%.",
+        "Developed rapid high-fidelity mockups with dynamic animations for venture capital pitches.",
+        "Engineered smooth cross-device responsive templates that loaded in sub-1 second."
+      ]
+    }
+  ],
+  "skills": [
+    "Product strategy",
+    "UX research",
+    "Wireframing",
+    "Design systems",
+    "High-fidelity UI",
+    "Interactive prototypes",
+    "Figma",
+    "Usability testing",
+    "CSS Grid & Flexbox",
+    "Web Accessibility (WCAG 2.1)",
+    "SVG Animation",
+    "Interactive Canvas"
+  ],
+  "projects": [
+    {
+      "title": "Product System Sprint",
+      "slug": "product-system-sprint",
+      "type": "Design systems",
+      "summary": "A scalable component language for repeated flows, consistent decisions, and faster handoff.",
+      "accent": "blue",
+      "metrics": ["40% Faster Dev", "30% Fewer QA Cycles", "99% Adoption"],
+      "hook": "How we aligned a team of 45 engineers and designers on a single source of truth, eliminating design debt and accelerating shipping velocity.",
+      "problem": "Designers were inventing custom components for every page, resulting in hundreds of button variants and a fragmented user experience. Handoffs were slow and error-prone, taking days of manual visual QA.",
+      "exploration": "We audited 200+ screens and identified redundancies. Next, we drafted visual tokens for spacing, typography, and color, and prototyped responsive component patterns. We ran usability testing sessions to verify touch targets and contrast ratios.",
+      "solution": "A tokenized design system built in Figma and mirrored in code via React/CSS, complete with interactive playgrounds, comprehensive dark mode, and rigid accessibility specs.",
+      "results": [
+        "Component audit reduced from 140 buttons to 4 core patterns.",
+        "Design-to-code handoff time slashed by 60%.",
+        "Product team shipping velocity increased by 40% in Q3."
+      ]
+    },
+    {
+      "title": "Conversion Flow",
+      "slug": "conversion-flow",
+      "type": "UX redesign",
+      "summary": "A focused journey with clearer feedback, fewer hidden states, and stronger decision points.",
+      "accent": "red",
+      "metrics": ["+12% Conversion", "30% Less Drop-off", "95% Satisfaction"],
+      "hook": "Redesigning a high-friction checkout registration funnel to make transaction flows feel obvious and instantaneous.",
+      "problem": "Users were dropping off during checkout due to a long, intimidating form with unclear error handling. Incomplete field errors were only shown after clicking 'Submit', leading to frustration and abandoned carts.",
+      "exploration": "We conducted heat-map sessions and user interviews, identifying that 60% of users drop off at the password validation criteria card. We wireframed a step-by-step progressive disclosure checkout card layout and added inline validation.",
+      "solution": "A multi-step, animated form with inline feedback, interactive password strength indicators, and magnetic single-tap Apple/Google Pay buttons.",
+      "results": [
+        "Checkout conversion rates increased by 12% globally.",
+        "Forms validation drop-off plummeted by 30%.",
+        "Post-purchase satisfaction survey score rose to 95%."
+      ]
+    },
+    {
+      "title": "Portfolio Refresh",
+      "slug": "portfolio-refresh",
+      "type": "Personal brand",
+      "summary": "A bento layout that presents proof, personality, and contact paths with minimal friction.",
+      "accent": "green",
+      "metrics": ["100% Lighthouse", "0 Layout Shift", "Sub-1.2s Load"],
+      "hook": "Crafting a hyper-performant, accessible bento-box UX designer portfolio showcasing fine interaction craftsmanship.",
+      "problem": "Traditional portfolios are heavy, slow-loading, and often inaccessible, hindering recruiters on mobile networks and violating keyboard-navigable accessibility standards.",
+      "exploration": "We drafted a responsive grid system featuring modern CSS aspects, optimized system layouts, and interactive canvas components that run in the background. We integrated aria-live regions and prefers-reduced-motion triggers.",
+      "solution": "A clean, hardware-accelerated bento grid layout built in Next.js with semantic HTML5 elements, custom glassmorphism styling, and native view transitions.",
+      "results": [
+        "Achieved a perfect 100/100 performance and accessibility Lighthouse score.",
+        "Zero Cumulative Layout Shift (CLS) on both desktop and mobile viewports.",
+        "Average page interaction latency dropped under 100ms."
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "Andrii combines impeccable visual polish with rigorous UX logic. His work on our checkout flow directly moved our core conversion metrics and set a new standard for our UI systems.",
+      "author": "Sarah Jenkins",
+      "role": "Head of Product",
+      "company": "Fintech Flow"
+    },
+    {
+      "quote": "It is rare to find a designer who understands code structure so deeply. Andrii's design systems are a developer's dream to build—highly structured, clean, and perfectly tokenized.",
+      "author": "Michael Chen",
+      "role": "Tech Lead",
+      "company": "Metaverse Labs"
+    },
+    {
+      "quote": "Andrii's attention to detail, micro-animations, and UX heuristics set him apart. He doesn't just design interfaces; he crafts smooth, delightful journeys that make complex apps feel obvious.",
+      "author": "Elena Rostova",
+      "role": "Design Director",
+      "company": "Creative Agency Space"
+    }
+  ],
+  "process": ["Research", "Prototype", "Validate", "Ship"],
+  "projectFooter": ["Signal", "Structure", "Motion"],
+  "heuristics": [
+    "Visibility of status",
+    "Real-world language",
+    "User control",
+    "Consistency",
+    "Error prevention",
+    "Recognition over recall",
+    "Flexibility",
+    "Minimalism",
+    "Recovery",
+    "Help when needed"
+  ],
+  "microcopy": {
+    "lookAround": "View Selected Work",
+    "selected": "Selected",
+    "close": "Close Details",
+    "dismiss": "Dismiss details",
+    "openEmail": "Email Andrii",
+    "workLabel": "Availability Signal",
+    "experienceLabel": "Experience Timeline"
+  }
+}
