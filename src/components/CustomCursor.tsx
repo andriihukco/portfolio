@@ -3,12 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 
 export default function CustomCursor() {
+  const [isMounted, setIsMounted] = useState(false);
   const cursorRef = useRef<HTMLDivElement>(null);
   const [hoverText, setHoverText] = useState("");
   const [isHovered, setIsHovered] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isMounted) return;
+
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
 
@@ -77,7 +84,11 @@ export default function CustomCursor() {
       document.removeEventListener("mouseleave", handleMouseLeaveWindow);
       cancelAnimationFrame(animId);
     };
-  }, [isVisible]);
+  }, [isVisible, isMounted]);
+
+  if (!isMounted) {
+    return null;
+  }
 
   return (
     <div

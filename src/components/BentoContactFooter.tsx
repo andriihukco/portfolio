@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowRight, Check, Github, Linkedin, Loader2, Mail } from "lucide-react";
+import { useEffect, useState, useRef } from "react";
+import { ArrowRight, Check, Github, Linkedin, Mail } from "lucide-react";
+import { Button, Glass, Input, Toolbar } from "glisse";
 import Magnetic from "./Magnetic";
 
 type Profile = typeof import("@/content/profile.json");
@@ -11,6 +12,10 @@ export default function BentoContactFooter({ profile }: { profile: Profile }) {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     const tick = () =>
@@ -28,9 +33,9 @@ export default function BentoContactFooter({ profile }: { profile: Profile }) {
     return () => clearInterval(id);
   }, []);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-    if (errors[e.target.name]) setErrors({ ...errors, [e.target.name]: "" });
+  const handleFieldChange = (field: "name" | "email" | "message", value: string) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: "" }));
   };
 
   const validate = () => {
@@ -43,6 +48,11 @@ export default function BentoContactFooter({ profile }: { profile: Profile }) {
     }
     if (!form.message.trim()) next.message = "Message cannot be empty";
     setErrors(next);
+
+    if (next.name) nameRef.current?.focus();
+    else if (next.email) emailRef.current?.focus();
+    else if (next.message) messageRef.current?.focus();
+
     return Object.keys(next).length === 0;
   };
 
@@ -67,7 +77,6 @@ export default function BentoContactFooter({ profile }: { profile: Profile }) {
         });
         if (!res.ok) throw new Error("Network error");
       } else {
-        // Fallback: mailto
         const subject = encodeURIComponent(`Portfolio enquiry from ${form.name}`);
         const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
         window.open(`mailto:${profile.contact.email}?subject=${subject}&body=${body}`);
@@ -80,38 +89,66 @@ export default function BentoContactFooter({ profile }: { profile: Profile }) {
     }
   };
 
+  const socialToolbarItems = [
+    profile.contact.socials.map((social) => ({
+      label: social.name,
+      href: social.url,
+      target: "_blank",
+      icon:
+        social.name === "GitHub" ? (
+          <Github stroke="currentColor" />
+        ) : social.name === "LinkedIn" ? (
+          <Linkedin stroke="currentColor" />
+        ) : (
+          <Mail stroke="currentColor" />
+        ),
+    })),
+  ];
+
   return (
     <footer id="contact" aria-label="Contact">
       <div className="contactGrid">
-
         {/* Form */}
-        <div className="contactCard contactCard-wide">
-          <p className="label" style={{ marginBottom: "8px" }}>{profile.sections.contactEyebrow}</p>
-          <h2 style={{ fontSize: "22px", marginBottom: "2px" }}>{profile.contact.cta}</h2>
+        <Glass
+          variant="regular"
+          className="contactCard-wide"
+          style={{ borderRadius: 24, padding: "28px 32px" }}
+        >
+          <p className="label" style={{ marginBottom: 8 }}>{profile.sections.contactEyebrow}</p>
+          <h2 style={{ fontSize: 22, marginBottom: 2 }}>{profile.contact.cta}</h2>
 
           {status === "success" ? (
             <div className="formSuccess fadeIn" aria-live="polite" role="status">
-              <div className="successIcon">
+              <Glass
+                variant="clear"
+                tint="#30d158"
+                style={{
+                  width: 52,
+                  height: 52,
+                  borderRadius: "50%",
+                  display: "grid",
+                  placeItems: "center",
+                  color: "var(--green)",
+                }}
+              >
                 <Check size={26} aria-hidden="true" />
-              </div>
-              <h3 style={{ fontSize: "18px" }}>Message received</h3>
+              </Glass>
+              <h3 style={{ fontSize: 18 }}>Message received</h3>
               <p>Andrii will get back to you within 12 hours.</p>
-              <button className="btn" onClick={() => setStatus("idle")} type="button">
-                Send another
-              </button>
+              <Button onClick={() => setStatus("idle")}>Send another</Button>
             </div>
           ) : (
             <form className="contactForm" onSubmit={handleSubmit} noValidate aria-label="Contact form">
               {status === "error" && (
-                <div
+                <Glass
+                  variant="clear"
+                  tint="#ff453a"
                   role="alert"
                   style={{
                     padding: "12px 16px",
-                    borderRadius: "var(--radius-sm)",
-                    background: "rgba(255, 59, 48, 0.06)",
-                    border: "1px solid rgba(255, 59, 48, 0.2)",
+                    borderRadius: 12,
                     color: "var(--red)",
-                    fontSize: "14px",
+                    fontSize: 14,
                   }}
                 >
                   Couldn&apos;t send — email{" "}
@@ -119,23 +156,25 @@ export default function BentoContactFooter({ profile }: { profile: Profile }) {
                     {profile.contact.email}
                   </a>{" "}
                   directly.
-                </div>
+                </Glass>
               )}
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                 <div className="formField">
                   <label className="formLabel" htmlFor="footer-name">Name</label>
-                  <input
+                  <Input
+                    ref={nameRef}
                     id="footer-name"
                     type="text"
                     name="name"
+                    size="lg"
                     value={form.name}
-                    onChange={handleChange}
+                    onValueChange={(v) => handleFieldChange("name", v)}
                     placeholder="Your name"
-                    className={`formInput${errors.name ? " error" : ""}`}
                     disabled={status === "sending"}
                     aria-invalid={!!errors.name}
                     aria-describedby={errors.name ? "footer-name-err" : undefined}
                     autoComplete="name"
+                    clearable
                   />
                   {errors.name && (
                     <span id="footer-name-err" className="errorMsg" role="alert">{errors.name}</span>
@@ -143,18 +182,23 @@ export default function BentoContactFooter({ profile }: { profile: Profile }) {
                 </div>
                 <div className="formField">
                   <label className="formLabel" htmlFor="footer-email">Email</label>
-                  <input
+                  <Input
+                    ref={emailRef}
                     id="footer-email"
                     type="email"
                     name="email"
+                    size="lg"
                     value={form.email}
-                    onChange={handleChange}
+                    onValueChange={(v) => handleFieldChange("email", v)}
                     placeholder="you@example.com"
-                    className={`formInput${errors.email ? " error" : ""}`}
                     disabled={status === "sending"}
                     aria-invalid={!!errors.email}
                     aria-describedby={errors.email ? "footer-email-err" : undefined}
                     autoComplete="email"
+                    autoCorrect="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    clearable
                   />
                   {errors.email && (
                     <span id="footer-email-err" className="errorMsg" role="alert">{errors.email}</span>
@@ -164,13 +208,14 @@ export default function BentoContactFooter({ profile }: { profile: Profile }) {
               <div className="formField">
                 <label className="formLabel" htmlFor="footer-message">Message</label>
                 <textarea
+                  ref={messageRef}
                   id="footer-message"
                   name="message"
                   value={form.message}
-                  onChange={handleChange}
+                  onChange={(e) => handleFieldChange("message", e.target.value)}
                   placeholder="Tell me about your project…"
                   rows={3}
-                  className={`formTextarea${errors.message ? " error" : ""}`}
+                  className={`textarea-glass${errors.message ? " error" : ""}`}
                   disabled={status === "sending"}
                   aria-invalid={!!errors.message}
                   aria-describedby={errors.message ? "footer-message-err" : undefined}
@@ -180,80 +225,54 @@ export default function BentoContactFooter({ profile }: { profile: Profile }) {
                 )}
               </div>
               <Magnetic>
-                <button
-                  className="btn btn-primary"
+                <Button
+                  variant="filled"
+                  size="lg"
+                  loading={status === "sending"}
+                  icon={<ArrowRight stroke="currentColor" />}
                   style={{ alignSelf: "flex-start" }}
-                  disabled={status === "sending"}
                   type="submit"
                   aria-live="polite"
                 >
-                  {status === "sending" ? (
-                    <>
-                      <Loader2 className="spinner" size={15} aria-hidden="true" />
-                      Sending…
-                    </>
-                  ) : (
-                    <>
-                      Send message
-                      <ArrowRight size={15} aria-hidden="true" />
-                    </>
-                  )}
-                </button>
+                  {status === "sending" ? "Sending…" : "Send message"}
+                </Button>
               </Magnetic>
             </form>
           )}
-        </div>
+        </Glass>
 
         {/* Time + availability */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-          <div className="contactCard" style={{ flex: "1" }}>
-            <p className="label" style={{ marginBottom: "6px" }}>Local time — Kyiv</p>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <Glass variant="regular" style={{ flex: 1, borderRadius: 24, padding: "24px 28px" }}>
+            <p className="label" style={{ marginBottom: 6 }}>Local time — Kyiv</p>
             <div className="clockDisplay" aria-live="off" aria-label={`Current time in Kyiv: ${time}`}>
               {time || "00:00:00"}
             </div>
-            <p style={{ fontSize: "13px", marginTop: "4px" }}>{profile.person.location}</p>
-          </div>
+            <p style={{ fontSize: 13, marginTop: 4 }}>{profile.person.location}</p>
+          </Glass>
 
-          <div className="contactCard" style={{ flex: "1" }}>
-            <p className="label" style={{ marginBottom: "10px" }}>{profile.microcopy.workLabel}</p>
+          <Glass variant="regular" style={{ flex: 1, borderRadius: 24, padding: "24px 28px" }}>
+            <p className="label" style={{ marginBottom: 10 }}>{profile.microcopy.workLabel}</p>
             <div className="statusRow">
               <span className="statusDot" aria-hidden="true" />
-              <strong style={{ fontSize: "15px" }}>Available for contracts</strong>
+              <strong style={{ fontSize: 15 }}>Available for contracts</strong>
             </div>
-            <p style={{ fontSize: "13px", marginTop: "4px" }}>{profile.person.availability.replace("🟢 ", "")}</p>
-          </div>
+            <p style={{ fontSize: 13, marginTop: 4 }}>{profile.person.availability.replace("🟢 ", "")}</p>
+          </Glass>
 
-          <div className="contactCard">
-            <p className="label" style={{ marginBottom: "8px" }}>Direct contact</p>
-            <a href={`mailto:${profile.contact.email}`} className="emailLink" style={{ fontSize: "15px" }}>
+          <Glass variant="regular" style={{ borderRadius: 24, padding: "24px 28px" }}>
+            <p className="label" style={{ marginBottom: 8 }}>Direct contact</p>
+            <a href={`mailto:${profile.contact.email}`} className="emailLink" style={{ fontSize: 15 }}>
               <Mail size={17} aria-hidden="true" />
               {profile.contact.email}
             </a>
-            <p style={{ fontSize: "12px", marginTop: "4px" }}>Avg. reply under 12 hours</p>
+            <p style={{ fontSize: 12, marginTop: 4 }}>Avg. reply under 12 hours</p>
 
-            <div className="socialList" style={{ marginTop: "16px" }}>
-              {profile.contact.socials.map((social) => (
-                <Magnetic key={social.name}>
-                  <a
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="socialPill"
-                    aria-label={`${profile.person.name} on ${social.name}`}
-                  >
-                    {social.name === "GitHub" && <Github size={14} aria-hidden="true" />}
-                    {social.name === "LinkedIn" && <Linkedin size={14} aria-hidden="true" />}
-                    {social.name !== "GitHub" && social.name !== "LinkedIn" && (
-                      <Mail size={14} aria-hidden="true" />
-                    )}
-                    {social.name}
-                  </a>
-                </Magnetic>
-              ))}
+            <div style={{ marginTop: 16 }}>
+              <Toolbar aria-label="Social links" items={socialToolbarItems} />
             </div>
-          </div>
+          </Glass>
         </div>
-
       </div>
     </footer>
   );

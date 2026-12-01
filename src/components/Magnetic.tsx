@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface MagneticProps {
   children: React.ReactElement<{ ref?: React.Ref<HTMLElement>; style?: React.CSSProperties }>;
@@ -9,9 +9,16 @@ interface MagneticProps {
 }
 
 export default function Magnetic({ children, range = 50, strength = 0.35 }: MagneticProps) {
+  const [isMounted, setIsMounted] = useState(false);
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isMounted) return;
+
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
 
@@ -55,7 +62,7 @@ export default function Magnetic({ children, range = 50, strength = 0.35 }: Magn
       window.removeEventListener("mousemove", handleMouseMove);
       el.removeEventListener("mouseleave", handleMouseLeave);
     };
-  }, [range, strength]);
+  }, [range, strength, isMounted]);
 
   // Clone children to wrap and attach ref
   return React.cloneElement(children, {

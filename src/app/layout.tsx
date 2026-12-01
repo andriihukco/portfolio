@@ -1,9 +1,24 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import "glisse/styles.css";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
-import InteractiveBackground from "@/components/InteractiveBackground";
-import CustomCursor from "@/components/CustomCursor";
+import GlassBackdrop from "@/components/GlassBackdrop";
 import profile from "@/content/profile.json";
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+  weight: ['400', '500', '600', '700'],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+  weight: ['400', '500', '600'],
+});
 
 const BASE_URL = "https://andriihuk.design";
 
@@ -11,8 +26,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#fbfbfd" },
+    { media: "(prefers-color-scheme: dark)", color: "#08080a" },
   ],
 };
 
@@ -153,10 +168,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
+        <meta name="color-scheme" content="dark light" />
         {/* Preconnect for performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="dns-prefetch" href="https://ipapi.co" />
 
         {/* Structured Data */}
@@ -175,12 +195,11 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        <InteractiveBackground />
-        <CustomCursor />
+        <GlassBackdrop />
 
         <div className="shell">
           <Navigation profile={profile} />
-          <div id="main-content">
+          <div id="main-content" className="main-content-layer">
             {children}
           </div>
         </div>

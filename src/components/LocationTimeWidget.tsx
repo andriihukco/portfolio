@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import { Glass } from "glisse";
 
-/* ─── Lviv constants ─── */
 const LVIV = {
   label: "Lviv, UA",
   code: "LWO",
@@ -11,7 +11,6 @@ const LVIV = {
   lon: 24.0297,
 };
 
-/* ─── Helpers ─── */
 function formatTime(date: Date, tz: string) {
   return date.toLocaleTimeString("en-GB", {
     hour: "2-digit",
@@ -59,7 +58,6 @@ function distanceKm(lat1: number, lon1: number, lat2: number, lon2: number) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-/* ─── Types ─── */
 interface VisitorLocation {
   city: string;
   code: string;
@@ -69,21 +67,25 @@ interface VisitorLocation {
   country: string;
 }
 
-/* ─── Component ─── */
 export default function LocationTimeWidget() {
   const [now, setNow] = useState(new Date());
   const [visitor, setVisitor] = useState<VisitorLocation | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isMounted, setIsMounted] = useState(false);
   const tickRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
 
-  /* Tick clock every second */
   useEffect(() => {
-    tickRef.current = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(tickRef.current);
+    setIsMounted(true);
   }, []);
 
-  /* Geolocate visitor via free IP API */
   useEffect(() => {
+    if (!isMounted) return;
+    tickRef.current = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(tickRef.current);
+  }, [isMounted]);
+
+  useEffect(() => {
+    if (!isMounted) return;
     (async () => {
       try {
         const res = await fetch("https://ipapi.co/json/");
@@ -98,7 +100,6 @@ export default function LocationTimeWidget() {
           country: d.country_name ?? "",
         });
       } catch {
-        /* Fallback to browser timezone */
         const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
         setVisitor({
           city: "Your Location",
@@ -112,25 +113,23 @@ export default function LocationTimeWidget() {
         setLoading(false);
       }
     })();
-  }, []);
+  }, [isMounted]);
 
-  const lvivTime = formatTime(now, LVIV.tz);
-  const lvivOffset = formatTimezone(now, LVIV.tz);
-  const visitorTime = visitor ? formatTime(now, visitor.tz) : "--:--:--";
-  const visitorOffset = visitor ? formatTimezone(now, visitor.tz) : "";
-  const diff = visitor ? getTimeDiff(now, LVIV.tz, visitor.tz) : "";
+  const lvivTime = isMounted ? formatTime(now, LVIV.tz) : "--:--:--";
+  const lvivOffset = isMounted ? formatTimezone(now, LVIV.tz) : "UTC";
+  const visitorTime = isMounted && visitor ? formatTime(now, visitor.tz) : "--:--:--";
+  const visitorOffset = isMounted && visitor ? formatTimezone(now, visitor.tz) : "UTC";
+  const diff = isMounted && visitor ? getTimeDiff(now, LVIV.tz, visitor.tz) : "--";
   const dist =
-    visitor && visitor.lat !== 0
+    isMounted && visitor && visitor.lat !== 0
       ? Math.round(distanceKm(visitor.lat, visitor.lon, LVIV.lat, LVIV.lon))
       : null;
 
   return (
-    <article className="ltw" id="location-time-widget">
-      {/* ── Decorative background elements ── */}
-      <div className="ltw-glow" aria-hidden="true" />
+    <Glass variant="regular" className="ltw" id="location-time-widget" style={{ borderRadius: 24 }}>
+      <div className="ltw-glow" data-glisse-backdrop="" aria-hidden="true" />
       <div className="ltw-grid-overlay" aria-hidden="true" />
 
-      {/* ── Header row ── */}
       <div className="ltw-header">
         <div className="ltw-header-left">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -145,13 +144,11 @@ export default function LocationTimeWidget() {
         </div>
       </div>
 
-      {/* ── Two-column board ── */}
       <div className="ltw-board">
-        {/* Visitor side */}
         <div className="ltw-col">
           <div className="ltw-city-row">
-            <span className="ltw-code">{loading ? "···" : visitor?.code ?? "—"}</span>
-            <span className="ltw-city">{loading ? "Locating…" : visitor?.city ?? "Unknown"}</span>
+            <span className="ltw-code">{!isMounted || loading ? "···" : visitor?.code ?? "—"}</span>
+            <span className="ltw-city">{!isMounted ? "Loading..." : loading ? "Locating…" : visitor?.city ?? "Unknown"}</span>
           </div>
           <div className="ltw-time-display">
             {visitorTime.split("").map((char, i) => (
@@ -161,7 +158,7 @@ export default function LocationTimeWidget() {
             ))}
           </div>
           <span className="ltw-offset">{visitorOffset}</span>
-          {visitor && visitor.lat !== 0 && (
+          {isMounted && visitor && visitor.lat !== 0 && (
             <div className="ltw-coords">
               <span>{coordStr(visitor.lat, "N", "S")}</span>
               <span>{coordStr(visitor.lon, "E", "W")}</span>
@@ -170,25 +167,17 @@ export default function LocationTimeWidget() {
           <span className="ltw-label-you">YOU</span>
         </div>
 
-        {/* Divider */}
         <div className="ltw-divider">
           <div className="ltw-divider-line" />
           <div className="ltw-divider-badge">
-            {diff === "Same time" ? (
-              <span className="ltw-diff-text">±0h</span>
-            ) : (
-              <span className="ltw-diff-text">{diff}</span>
-            )}
+            <span className="ltw-diff-text">{diff === "Same time" ? "±0h" : diff}</span>
           </div>
           {dist !== null && (
-            <div className="ltw-distance-badge">
-              {dist.toLocaleString()} km
-            </div>
+            <div className="ltw-distance-badge">{dist.toLocaleString()} km</div>
           )}
           <div className="ltw-divider-line" />
         </div>
 
-        {/* Lviv side */}
         <div className="ltw-col">
           <div className="ltw-city-row">
             <span className="ltw-code">{LVIV.code}</span>
@@ -210,20 +199,21 @@ export default function LocationTimeWidget() {
         </div>
       </div>
 
-      {/* ── Footer status bar ── */}
       <div className="ltw-footer">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ opacity: 0.5 }}>
           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
           <circle cx="12" cy="10" r="3" />
         </svg>
         <span>
-          {loading
+          {!isMounted
+            ? "Loading widget..."
+            : loading
             ? "Resolving location…"
             : visitor?.country
             ? `${visitor.city}, ${visitor.country}  →  Lviv, Ukraine`
-            : `Your timezone  →  Lviv, Ukraine`}
+            : "Your timezone  →  Lviv, Ukraine"}
         </span>
       </div>
-    </article>
+    </Glass>
   );
 }

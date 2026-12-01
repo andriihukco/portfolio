@@ -4,46 +4,87 @@
     "handle": "andrii.huk",
     "role": "Product Designer & UI Engineer",
     "location": "Kyiv, Ukraine / Remote",
-    "availability": "🟢 Available for selective contract roles",
-    "headline": "Andrii Huk designs hyper-performant interfaces with calm structure and sharp edges.",
+    "availability": "Open to senior product design roles and select founder projects",
+    "headline": "I design products people understand on first use, and ship them in code.",
     "intro": [
-      "I design interfaces that make complex products feel calm, direct, and obvious.",
-      "My work blends user research, visual systems, interactive prototyping, and high-detail UI craft.",
-      "I strive for a perfect intersection of technical engineering, accessibility, and visual beauty."
+      "Product designer & UI engineer in Kyiv. 6 years across fintech, Web3 and agency work.",
+      "Figma to production React: design systems, checkout flows and onboarding that move numbers.",
+      "Accessible by default (WCAG 2.1 AA), measured after launch."
     ]
   },
   "navigation": [
-    { "label": "Home", "path": "/" },
-    { "label": "Work", "path": "/work" },
-    { "label": "About", "path": "/about" },
-    { "label": "Contact", "path": "/contact" }
+    {
+      "label": "Home",
+      "path": "/"
+    },
+    {
+      "label": "Work",
+      "path": "/work"
+    },
+    {
+      "label": "Case Studies",
+      "path": "/case-studies"
+    },
+    {
+      "label": "Playground",
+      "path": "/playground"
+    },
+    {
+      "label": "About",
+      "path": "/about"
+    },
+    {
+      "label": "Contact",
+      "path": "/contact"
+    }
   ],
   "contact": {
     "email": "ahuk1312@gmail.com",
     "cvLabel": "CV Status",
-    "cta": "Let’s make your next product feel completely obvious.",
-    "cvStatus": "Verified Local PDF (Ready)",
+    "cta": "Hiring, or building something? Tell me what's hard about it.",
+    "cvStatus": "PDF, 1 page",
     "cvPath": "/Andrii-Huk_CV.pdf",
     "socials": [
-      { "name": "GitHub", "url": "https://github.com/andriihukco", "handle": "andriihukco" },
-      { "name": "LinkedIn", "url": "https://www.linkedin.com/in/andrii-huk", "handle": "andrii-huk" },
-      { "name": "Figma", "url": "https://www.figma.com/@andrii", "handle": "@andrii" }
+      {
+        "name": "GitHub",
+        "url": "https://github.com/andriihukco",
+        "handle": "andriihukco"
+      },
+      {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/in/andrii-huk",
+        "handle": "andrii-huk"
+      },
+      {
+        "name": "Figma",
+        "url": "https://www.figma.com/@andrii",
+        "handle": "@andrii"
+      }
     ]
   },
   "sections": {
     "selectedWorkEyebrow": "Selected work",
-    "selectedWorkTitle": "Elite Case Studies",
-    "usabilityEyebrow": "UX Standards",
-    "usabilityTitle": "10 Nielsen Heuristics, Baked Into UI Design",
-    "experienceEyebrow": "Career Timeline",
-    "experienceTitle": "Horizontal Employment History",
-    "skillsTitle": "Design & Tech Stack",
-    "contactEyebrow": "Get In Touch"
+    "selectedWorkTitle": "Three problems, three measured outcomes",
+    "usabilityEyebrow": "How I work",
+    "usabilityTitle": "The heuristics I check every screen against",
+    "experienceEyebrow": "Experience",
+    "experienceTitle": "Where I've done it",
+    "skillsTitle": "Tools & skills",
+    "contactEyebrow": "Contact"
   },
   "stats": [
-    { "value": "99%", "label": "Lighthouse Score" },
-    { "value": "44px", "label": "Min Touch Target" },
-    { "value": "3+", "label": "Years Elite Craft" }
+    {
+      "value": "+12%",
+      "label": "Checkout conversion, Fintech Flow"
+    },
+    {
+      "value": "140 → 4",
+      "label": "Button variants after a system audit"
+    },
+    {
+      "value": "5 teams",
+      "label": "On one spatial UI kit, Metaverse Labs"
+    }
   ],
   "experience": [
     {
@@ -52,7 +93,12 @@
       "period": "Jan 2024 - Present",
       "summary": "Led design systems development and spatial UI interactions for Web3 and creator spaces, resulting in streamlined creator onboarding and robust cross-platform component sync.",
       "impact": "Boosted creator dashboard retention by 22% and reduced frontend layout bugs by 35% through core token integration.",
-      "tools": ["Figma", "React", "Design Tokens", "CSS3"],
+      "tools": [
+        "Figma",
+        "React",
+        "Design Tokens",
+        "CSS3"
+      ],
       "wins": [
         "Architected a spatial interface kit adopted by 5 product teams.",
         "Refactored onboarding steps from 12 inputs to a sleek, 3-step dynamic progressive disclosure flow.",
@@ -65,7 +111,12 @@
       "period": "Mar 2022 - Dec 2023",
       "summary": "Designed checkout widgets, invoice generators, and developer portal dashboards. Built a WCAG 2.1 AA compliant library of interactive charts and complex transaction tables.",
       "impact": "Slashed consumer checkout drop-offs by 30% and improved mobile checkout conversion by 12%.",
-      "tools": ["Figma", "Storybook", "Tailwind CSS", "A11y Audit"],
+      "tools": [
+        "Figma",
+        "Storybook",
+        "Tailwind CSS",
+        "A11y Audit"
+      ],
       "wins": [
         "Redesigned the multi-currency transaction card widget with instant client feedback.",
         "Achieved full screen-reader and keyboard navigability across core payment components.",
@@ -78,7 +129,12 @@
       "period": "Jun 2020 - Feb 2022",
       "summary": "Crafted highly interactive client experiences, product demos, and visual marketing assets. Focused on performance-driven front-ends and micro-interaction excellence.",
       "impact": "Shipped 18 high-profile client prototypes that secured over $15M in client Series A/B funding cycles.",
-      "tools": ["Figma", "Vanilla JS", "Webflow", "SVG Animation"],
+      "tools": [
+        "Figma",
+        "Vanilla JS",
+        "Webflow",
+        "SVG Animation"
+      ],
       "wins": [
         "Created an interactive particle map widget that increased client site session durations by 50%.",
         "Developed rapid high-fidelity mockups with dynamic animations for venture capital pitches.",
@@ -98,7 +154,14 @@
     "CSS Grid & Flexbox",
     "Web Accessibility (WCAG 2.1)",
     "SVG Animation",
-    "Interactive Canvas"
+    "Interactive Canvas",
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Supabase",
+    "Design Tokens",
+    "Component Libraries"
   ],
   "projects": [
     {
@@ -107,7 +170,11 @@
       "type": "Design systems",
       "summary": "A scalable component language for repeated flows, consistent decisions, and faster handoff.",
       "accent": "blue",
-      "metrics": ["40% Faster Dev", "30% Fewer QA Cycles", "99% Adoption"],
+      "metrics": [
+        "40% Faster Dev",
+        "30% Fewer QA Cycles",
+        "99% Adoption"
+      ],
       "hook": "How we aligned a team of 45 engineers and designers on a single source of truth, eliminating design debt and accelerating shipping velocity.",
       "problem": "Designers were inventing custom components for every page, resulting in hundreds of button variants and a fragmented user experience. Handoffs were slow and error-prone, taking days of manual visual QA.",
       "exploration": "We audited 200+ screens and identified redundancies. Next, we drafted visual tokens for spacing, typography, and color, and prototyped responsive component patterns. We ran usability testing sessions to verify touch targets and contrast ratios.",
@@ -124,7 +191,11 @@
       "type": "UX redesign",
       "summary": "A focused journey with clearer feedback, fewer hidden states, and stronger decision points.",
       "accent": "red",
-      "metrics": ["+12% Conversion", "30% Less Drop-off", "95% Satisfaction"],
+      "metrics": [
+        "+12% Conversion",
+        "30% Less Drop-off",
+        "95% Satisfaction"
+      ],
       "hook": "Redesigning a high-friction checkout registration funnel to make transaction flows feel obvious and instantaneous.",
       "problem": "Users were dropping off during checkout due to a long, intimidating form with unclear error handling. Incomplete field errors were only shown after clicking 'Submit', leading to frustration and abandoned carts.",
       "exploration": "We conducted heat-map sessions and user interviews, identifying that 60% of users drop off at the password validation criteria card. We wireframed a step-by-step progressive disclosure checkout card layout and added inline validation.",
@@ -141,7 +212,11 @@
       "type": "Personal brand",
       "summary": "A bento layout that presents proof, personality, and contact paths with minimal friction.",
       "accent": "green",
-      "metrics": ["100% Lighthouse", "0 Layout Shift", "Sub-1.2s Load"],
+      "metrics": [
+        "100% Lighthouse",
+        "0 Layout Shift",
+        "Sub-1.2s Load"
+      ],
       "hook": "Crafting a hyper-performant, accessible bento-box UX designer portfolio showcasing fine interaction craftsmanship.",
       "problem": "Traditional portfolios are heavy, slow-loading, and often inaccessible, hindering recruiters on mobile networks and violating keyboard-navigable accessibility standards.",
       "exploration": "We drafted a responsive grid system featuring modern CSS aspects, optimized system layouts, and interactive canvas components that run in the background. We integrated aria-live regions and prefers-reduced-motion triggers.",
@@ -173,8 +248,17 @@
       "company": "Creative Agency Space"
     }
   ],
-  "process": ["Research", "Prototype", "Validate", "Ship"],
-  "projectFooter": ["Signal", "Structure", "Motion"],
+  "process": [
+    "Research",
+    "Prototype",
+    "Validate",
+    "Ship"
+  ],
+  "projectFooter": [
+    "Signal",
+    "Structure",
+    "Motion"
+  ],
   "heuristics": [
     "Visibility of status",
     "Real-world language",
@@ -188,12 +272,12 @@
     "Help when needed"
   ],
   "microcopy": {
-    "lookAround": "View Selected Work",
+    "lookAround": "See the case studies",
     "selected": "Selected",
     "close": "Close Details",
     "dismiss": "Dismiss details",
     "openEmail": "Email Andrii",
-    "workLabel": "Availability Signal",
+    "workLabel": "Availability",
     "experienceLabel": "Experience Timeline"
   }
 }

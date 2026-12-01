@@ -108,7 +108,7 @@ export default function OGImage() {
           {[
             { value: "99%", label: "Lighthouse Score" },
             { value: "44px", label: "Min Touch Target" },
-            { value: "3+", label: "Years Elite Craft" },
+            { value: "+12%", label: "Checkout conversion" },
           ].map((stat) => (
             <div
               key={stat.label}

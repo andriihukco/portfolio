@@ -1,98 +1,149 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  Briefcase,
+  Download,
+  ExternalLink,
+  Home,
+  Layers,
+  Mail,
+  Sliders,
+  User,
+  Wrench,
+} from "lucide-react";
+import { Glass, Menu, TabBar, Toolbar, ToolbarTitle } from "glisse";
+import ThemeToggle from "./ThemeToggle";
 
 type Profile = typeof import("@/content/profile.json");
 
+const navIcons: Record<string, React.ReactNode> = {
+  "/": <Home stroke="currentColor" />,
+  "/work": <Briefcase stroke="currentColor" />,
+  "/case-studies": <Layers stroke="currentColor" />,
+  "/playground": <Sliders stroke="currentColor" />,
+  "/about": <User stroke="currentColor" />,
+  "/contact": <Mail stroke="currentColor" />,
+};
+
 export default function Navigation({ profile }: { profile: Profile }) {
   const pathname = usePathname();
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const router = useRouter();
 
-  // Sync theme with system preference and persisted value
-  useEffect(() => {
-    const stored = localStorage.getItem("theme") as "light" | "dark" | null;
-    const system = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    const initial = stored ?? system;
-    setTheme(initial);
-    document.documentElement.setAttribute("data-theme", initial);
-  }, []);
+  const activeItem =
+    profile.navigation.find(
+      (item) =>
+        pathname === item.path ||
+        (item.path !== "/" && pathname.startsWith(item.path))
+    ) ?? null;
 
-  const toggleTheme = () => {
-    const next = theme === "light" ? "dark" : "light";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
-  };
+  const activeValue = activeItem?.path ?? null;
 
-  // JS fallback for scroll progress when CSS scroll-timeline isn't supported
-  useEffect(() => {
-    if (window.CSS && CSS.supports("animation-timeline", "scroll()")) return;
-    const handleScroll = () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight <= 0) return;
-      setScrollProgress(window.scrollY / docHeight);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const tabItems = profile.navigation.map((item) => ({
+    value: item.path,
+    label: item.label,
+    icon: navIcons[item.path],
+    href: item.path,
+  }));
+
+  const quickMenuItems = [
+    {
+      label: "Download CV",
+      icon: <Download stroke="currentColor" />,
+      onSelect: () => {
+        window.open(profile.contact.cvPath, "_blank", "noopener,noreferrer");
+      },
+    },
+    {
+      label: "Email Andrii",
+      icon: <Mail stroke="currentColor" />,
+      onSelect: () => {
+        window.location.href = `mailto:${profile.contact.email}`;
+      },
+    },
+    "separator" as const,
+    ...profile.contact.socials.map((social) => ({
+      label: social.name,
+      icon: <ExternalLink stroke="currentColor" />,
+      onSelect: () => {
+        window.open(social.url, "_blank", "noopener,noreferrer");
+      },
+    })),
+    "separator" as const,
+    {
+      label: "Admin Console",
+      icon: <Wrench stroke="currentColor" />,
+      onSelect: () => {
+        router.push("/admin");
+      },
+    },
+  ];
 
   return (
     <>
-      <div
-        className="scrollProgressBar"
-        aria-hidden="true"
-        style={{ transform: `scaleX(${scrollProgress})` }}
-      />
-
-      <header className="topbar" aria-label="Primary navigation">
-        <nav className="navPill" role="navigation">
-          {profile.navigation.map((item) => {
-            const isActive =
-              pathname === item.path ||
-              (item.path !== "/" && pathname.startsWith(item.path));
-            return (
+      <header className="glisse-nav-header glisse-menu-host">
+        <div className="glisse-nav-inner">
+          <Toolbar
+            aria-label="Primary navigation"
+            style={{ width: "100%" }}
+            items={[
               <Link
-                href={item.path}
-                key={item.label}
-                className={isActive ? "active" : ""}
-                aria-current={isActive ? "page" : undefined}
+                key="brand"
+                href="/"
+                className="glisse-nav-brand"
+                aria-label={`${profile.person.name} — Home`}
               >
-                {item.label}
-              </Link>
-            );
-          })}
-
-          <button
-            onClick={toggleTheme}
-            aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              width: "34px",
-              height: "34px",
-              borderRadius: "50%",
-              border: "none",
-              background: "transparent",
-              cursor: "pointer",
-              color: "var(--muted)",
-              transition: "color 0.15s ease",
-              marginLeft: "2px",
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "var(--ink)")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "var(--muted)")}
-          >
-            {theme === "light"
-              ? <Moon size={15} aria-hidden="true" />
-              : <Sun size={15} aria-hidden="true" />
-            }
-          </button>
-        </nav>
+                <Glass
+                  interactive
+                  tint="#2997ff"
+                  style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 12,
+                    display: "grid",
+                    placeItems: "center",
+                    fontSize: 15,
+                    fontWeight: 700,
+                    color: "#ffffff",
+                    letterSpacing: "-0.02em",
+                  }}
+                >
+                  AH
+                </Glass>
+              </Link>,
+              <ToolbarTitle
+                key="title"
+                title={profile.person.name}
+                subtitle={activeItem?.label ?? (pathname.startsWith("/admin") ? "Admin" : profile.person.role)}
+              />,
+              "spacer",
+              <div key="desktop-tabs" className="glisse-nav-tabs-desktop">
+                <TabBar
+                  aria-label="Primary pages"
+                  items={tabItems}
+                  value={activeValue}
+                  link={Link}
+                />
+              </div>,
+              "spacer",
+              <div key="actions" className="glisse-nav-actions glisse-menu-host">
+                <ThemeToggle />
+                <Menu aria-label="Quick actions" items={quickMenuItems} align="end" />
+              </div>,
+            ]}
+          />
+        </div>
       </header>
+
+      <nav className="glisse-mobile-tabbar" aria-label="Mobile navigation">
+        <TabBar
+          aria-label="Mobile pages"
+          items={tabItems}
+          value={activeValue}
+          link={Link}
+        />
+      </nav>
     </>
   );
 }

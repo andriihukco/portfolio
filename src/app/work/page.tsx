@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { Glass } from "glisse";
 import profile from "@/content/profile.json";
 import BentoContactFooter from "@/components/BentoContactFooter";
 import Magnetic from "@/components/Magnetic";
@@ -38,87 +39,145 @@ export default function WorkArchive() {
       />
       <main>
         {/* Header */}
-        <section
-          className="card"
-          style={{ marginBottom: "32px" }}
+        <Glass
+          variant="regular"
+          className="glisse-card-surface"
+          style={{ marginBottom: 32 }}
           aria-labelledby="archive-heading"
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
             <Magnetic>
-              <Link href="/" className="backLink" aria-label="Back to home">
-                <ArrowLeft size={15} aria-hidden="true" />
-                Back
+              <Link href="/" className="glisse-link-cta" aria-label="Back to home">
+                <Glass
+                  interactive
+                  style={{
+                    borderRadius: 999,
+                    padding: "7px 14px",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    fontSize: 14,
+                    fontWeight: 500,
+                  }}
+                >
+                  <ArrowLeft size={15} aria-hidden="true" />
+                  <span>Back</span>
+                </Glass>
               </Link>
             </Magnetic>
             <span className="label" style={{ marginBottom: 0 }}>Case studies</span>
           </div>
-          <h1 id="archive-heading" style={{ fontSize: "clamp(28px, 4.5vw, 52px)", marginBottom: "12px" }}>
+          <h1 id="archive-heading" style={{ fontSize: "clamp(28px, 4.5vw, 52px)", marginBottom: 12 }}>
             Selected design deep-dives.
           </h1>
-          <p style={{ maxWidth: "560px" }}>
+          <p style={{ maxWidth: 560 }}>
             Product architectures, conversion flow optimisations, and accessibility audits — each one verified with real metrics.
           </p>
-        </section>
+        </Glass>
 
         {/* Projects */}
         <div
           className="workGrid"
           role="list"
           aria-label="Case study list"
-          style={{ marginBottom: "32px" }}
+          style={{ marginBottom: 32 }}
         >
           {profile.projects.map((project) => (
-            <article key={project.slug} className="workCard" role="listitem">
+            <Glass
+              key={project.slug}
+              variant="regular"
+              role="listitem"
+              style={{
+                borderRadius: 24,
+                padding: 32,
+                display: "flex",
+                flexDirection: "column",
+                gap: 12,
+              }}
+            >
               <div className="workCardHeader">
                 <span className="label">{project.type}</span>
                 <Magnetic>
                   <Link
                     href={`/work/${project.slug}`}
-                    className="iconBtn"
                     aria-label={`Open case study: ${project.title}`}
                   >
-                    <ArrowUpRight size={16} aria-hidden="true" />
+                    <Glass
+                      interactive
+                      style={{
+                        width: 38,
+                        height: 38,
+                        borderRadius: "50%",
+                        display: "grid",
+                        placeItems: "center",
+                      }}
+                    >
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </Glass>
                   </Link>
                 </Magnetic>
               </div>
-              <h2 style={{ fontSize: "22px", marginTop: "8px" }}>{project.title}</h2>
-              <p style={{ marginTop: "8px" }}>{project.summary}</p>
+              <h2 style={{ fontSize: 22, marginTop: 8 }}>{project.title}</h2>
+              <p style={{ marginTop: 8 }}>{project.summary}</p>
               <div
-                style={{ borderTop: "1px solid var(--border)", paddingTop: "16px", marginTop: "auto" }}
+                style={{ borderTop: "1px solid var(--border)", paddingTop: 16, marginTop: "auto" }}
               >
-                <p className="label" style={{ marginBottom: "8px" }}>Results</p>
+                <p className="label" style={{ marginBottom: 8 }}>Results</p>
                 <div className="tagList">
                   {project.metrics.map((m) => (
-                    <span
+                    <Glass
                       key={m}
-                      className="tag"
+                      variant="clear"
+                      tint="#30d158"
                       style={{
-                        background: "rgba(52, 199, 89, 0.06)",
-                        borderColor: "rgba(52, 199, 89, 0.2)",
-                        color: "var(--green)",
+                        borderRadius: 999,
+                        padding: "5px 12px",
+                        fontSize: 13,
+                        fontWeight: 500,
                       }}
                     >
                       {m}
-                    </span>
+                    </Glass>
                   ))}
                 </div>
               </div>
-            </article>
+            </Glass>
           ))}
 
           {/* Standards card */}
-          <article className="workCard" role="listitem">
-            <p className="label" style={{ marginBottom: "10px" }}>Standards applied</p>
-            <h2 style={{ fontSize: "20px", marginBottom: "10px" }}>WCAG 2.1 AA &amp; heuristics</h2>
+          <Glass
+            variant="regular"
+            role="listitem"
+            style={{
+              borderRadius: 24,
+              padding: 32,
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
+            }}
+          >
+            <p className="label" style={{ marginBottom: 10 }}>Standards applied</p>
+            <h2 style={{ fontSize: 20, marginBottom: 10 }}>WCAG 2.1 AA &amp; heuristics</h2>
             <p>
               Every layout benchmarked against WCAG 2.1 AA contrast ratios, 44 px minimum touch targets, and offline fallback states.
             </p>
-            <div className="tagList" style={{ marginTop: "20px" }}>
+            <div className="tagList" style={{ marginTop: 20 }}>
               {profile.heuristics.slice(0, 5).map((h) => (
-                <span className="tag" key={h}>{h}</span>
+                <Glass
+                  key={h}
+                  variant="clear"
+                  style={{
+                    borderRadius: 999,
+                    padding: "5px 12px",
+                    fontSize: 13,
+                    fontWeight: 500,
+                  }}
+                >
+                  {h}
+                </Glass>
               ))}
             </div>
-          </article>
+          </Glass>
         </div>
 
         <BentoContactFooter profile={profile} />

@@ -1,11 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function InteractiveBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isMounted) return;
+
     // Check user preference for motion
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) {
@@ -85,8 +92,9 @@ export default function InteractiveBackground() {
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Set particle style
-      ctx.fillStyle = "rgba(17, 17, 19, 0.085)"; // Subtle color for dots
+      // Set particle style based on active theme
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+      ctx.fillStyle = isLight ? "rgba(17, 17, 19, 0.085)" : "rgba(255, 255, 255, 0.09)";
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -142,7 +150,11 @@ export default function InteractiveBackground() {
       document.removeEventListener("mouseleave", handleMouseLeave);
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [isMounted]);
+
+  if (!isMounted) {
+    return null;
+  }
 
   return (
     <canvas
@@ -154,7 +166,7 @@ export default function InteractiveBackground() {
         width: "100%",
         height: "100%",
         pointerEvents: "none",
-        zIndex: -1,
+        zIndex: 0,
       }}
       aria-hidden="true"
     />
